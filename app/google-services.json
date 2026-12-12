@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "377198968455",
-    "project_id": "recordatorios-contextual-ef063",
-    "storage_bucket": "recordatorios-contextual-ef063.firebasestorage.app"
+    "project_number": "1030896409675",
+    "project_id": "programacion-movile-40bea",
+    "storage_bucket": "programacion-movile-40bea.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:377198968455:android:27b4975ea6a4199013c222",
+        "mobilesdk_app_id": "1:1030896409675:android:5495b05be903b4db1581ce",
         "android_client_info": {
           "package_name": "com.example.recordatoriocontextuales"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDL8XfZQFQBiqf6MSGZaj3moKhmISFdZTQ"
+          "current_key": "AIzaSyBUkPMjDnqrDv3w8SVhcsP2_6ORelZkgBg"
         }
       ],
       "services": {
