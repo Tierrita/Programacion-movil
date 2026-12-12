@@ -14,4 +14,12 @@
 .cxx
 local.properties
 
-/.idea/
+# Firebase local configuration
+**/google-services.json
+
+# Release signing material
+*.jks
+*.keystore
+keystore.properties
+
+/app/release/

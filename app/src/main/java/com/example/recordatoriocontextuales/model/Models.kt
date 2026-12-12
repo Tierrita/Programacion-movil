@@ -1,0 +1,72 @@
+package com.example.recordatoriocontextuales.model
+
+import java.time.LocalDateTime
+
+sealed class Categoria(val etiqueta: String){
+    object Personal : Categoria( "Personal")
+    object Trabajo : Categoria( "Trabajo")
+    object Salud : Categoria( "Salud")
+    object Estudios : Categoria( "Estudios")
+}
+
+sealed class Prioridad(val etiqueta: String, val nivel: Int){
+    object Baja : Prioridad ( "Baja", 1)
+    object Media : Prioridad ( "Media", 2)
+    object Alta : Prioridad ( "Alta", 3)
+}
+
+sealed class EstadoRecordatorio(val etiqueta: String){
+    object Pendiente : EstadoRecordatorio("Pendiente")
+    object EnCurso : EstadoRecordatorio("En curso")
+    object Completado : EstadoRecordatorio("Completado")
+}
+
+sealed class EstadoAplicacion{
+    object Cargando : EstadoAplicacion()
+    object Lista : EstadoAplicacion()
+    data class Error (val mensaje: String) : EstadoAplicacion()
+}
+
+
+data class Ubicacion(
+    val latitud: Double,
+    val longitud: Double,
+    val descripcion: String? = null
+) {
+    init {
+        require(latitud in -90.0..90.0) {
+            "La latitud debe estar entre -90 y 90"
+        }
+
+        require(longitud in -180.0..180.0) {
+            "La longitud debe estar entre -180 y 180"
+        }
+    }
+}
+
+
+
+data class Recordatorio(
+    val id: Int,
+    val titulo: String,
+    val descripcion: String,
+    val categoria: Categoria,
+    val prioridad: Prioridad,
+    val estado: EstadoRecordatorio,
+    val fechaVencimiento: LocalDateTime? = null,
+    val ubicacion: Ubicacion? = null,
+    val aviso: LocalDateTime? = null,
+    val sincronizado: Boolean = false
+) {
+    init {
+        require(id > 0) {
+            "El ID del recordatorio debe ser mayor que cero"
+        }
+
+        require(titulo.isNotBlank()) {
+            "El título del recordatorio no puede estar vacío"
+        }
+    }
+}
+
+

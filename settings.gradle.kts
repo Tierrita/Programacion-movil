@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Programacion-Mobile"
+rootProject.name = "RecordatorioContextuales"
 include(":app")
